@@ -1,71 +1,152 @@
-<header class="masthead"><div class="shell">
-<a class="name" href="https://fin-dsp.github.io/">FIN-DSP</a>
-<div class="tag">Music development, software and artist community</div></div></header>
-<nav class="topnav shell">
-<a href="https://fin-dsp.github.io/">Home</a>
-<a href="{{ site.baseurl }}/">Founder Blog</a>
-<select id="theme-select" aria-label="Theme">
-<option value="ctp-phase-i">CTP Phase I</option>
-<option value="club-ctp-light">Club CTP Light</option>
-<option value="club-ctp-medium">Club CTP Medium</option>
-<option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
-<option value="club-ctp-dark">Club CTP Dark</option>
-<option value="calamares">CTP-EOS Calamares</option>
-<option value="light">CTP Light</option>
-<option value="medium">CTP Medium</option>
+<header class="masthead">
+      <div class="logo-mark" role="img" aria-label="FIN-DSP"><img src="/assets/branding/findsp-logo-200x200-400.jpg" alt="FIN-DSP" /></div>
+      <div class="wordmark">
+        <div class="name">FIN-DSP</div>
+        <div class="tag">Music industry news and audio software discovery.</div>
+      </div>
+      <div class="head-right signin-area">
+        <span id="findspMsg"></span>
+        <span id="findspBell"></span>
+        <div id="findspAuth"><a class="signin-btn" href="/wall/">Sign in with GitHub</a></div>
+        <a class="join-btn" href="https://github.com/signup" target="_blank" rel="noopener">Join</a>
+        <div class="signin-note">Sign in with GitHub — no new account, no new password.</div>
+      </div>
+      <style>
+        /* Header sign-in (phases 0–1). Lives in the masthead, top right,
+           on every page. The masthead is dark in most themes, so the auth
+           controls use fixed near-white text here (same principle as the
+           nav bar's hardcoded #f5f7fa) — NOT the theme text variables,
+           which go dark in light themes and vanish on the black masthead.
+           The 11 light-masthead themes get their dark text back via
+           overrides in assets/css/main.css (see "Masthead auth"). */
+        #findspAuth { position: relative; display: inline-block; margin-right: 8px; }
+        #findspAuth .signin-btn { margin-right: 0; cursor: pointer; font: inherit; }
+        .auth-me { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .auth-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); display: block; }
+        .auth-name { font-weight: bold; font-size: 12.5px; color: #f5f7fa; text-shadow: none; }
+        .auth-wall { font-size: 12.5px; font-weight: bold; color: #f5f7fa; text-decoration: none; }
+        .auth-wall:hover { text-decoration: underline; }
+        .auth-signout { background: none; border: 1px solid rgba(255,255,255,.38); color: #f5f7fa; border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+        .auth-note { font-size: 12px; color: #f5f7fa; margin: 0 0 6px; text-shadow: none; }
+        .auth-code { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 320px; max-width: 86vw; text-align: left; background: var(--surface); border: 1px solid var(--border-soft); padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+        .auth-code-label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px; }
+        .auth-code-value { font-family: "Share Tech Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--heading); margin: 0 0 10px; }
+        .auth-code p { color: var(--text-2); margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+        .auth-wait { font-size: 13px; color: var(--muted); }
+        .auth-cancel { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        /* Notifications bell (Dec 13, 2026). Same masthead rule as the
+           auth controls: fixed near-white by default; the 11
+           light-masthead themes restore dark text in main.css
+           ("Masthead auth"). The dropdown panel itself uses theme
+           surface variables, like .auth-code. The badge is red with
+           white text in every theme — it reads on dark and light
+           mastheads alike. */
+        #findspMsg { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspMsg:empty { margin-right: 0; }
+        #findspBell { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspBell:empty { margin-right: 0; }
+        .bell-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f5f7fa; cursor: pointer; }
+        .bell-btn:hover { border-color: rgba(255,255,255,.75); }
+        .bell-badge { position: absolute; top: -5px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; }
+        .bell-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 70; width: 360px; max-width: 92vw; text-align: left; background: var(--surface); color: var(--text); text-shadow: none; border: 1px solid var(--border-soft); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+        .bell-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border-soft); }
+        .bell-title { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); }
+        .bell-markall { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--text); text-decoration: underline; cursor: pointer; }
+        .bell-markall:hover { text-decoration: underline; }
+        .bell-list { max-height: 60vh; overflow-y: auto; }
+        .bell-item { display: block; padding: 10px 14px; border-top: 1px solid var(--border-faint); color: var(--text); text-decoration: none; }
+        .bell-item:first-child { border-top: 0; }
+        .bell-item:hover { background: var(--blue-wash); text-decoration: none; }
+        .bell-item-main { display: block; min-width: 0; }
+        .bell-reason { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .bell-subject { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+        .bell-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+        .bell-empty { font-size: 13.5px; color: var(--muted); margin: 0; padding: 14px; }
+        .bell-hint { padding: 14px; }
+        .bell-hint p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; margin: 0 0 10px; }
+        .bell-again { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        @media (max-width: 720px) { .auth-code-value { font-size: 20px; letter-spacing: 2px; } }
+      </style>
+    </header>
+<nav class="topnav" aria-label="Main navigation">
+      <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/discovery.html">Discovery</a>
+      <a href="/syndication.html">Syndication</a>
+      <a href="/music-search.html">Music</a>
+      <a href="/freesound.html">Sounds</a>
+      <a href="/active-projects.html">Projects</a>
+      <a href="/mod-player.html">Mod Player</a>
+      <a href="/docs/">Site Manual</a>
+      <a href="/about.html">About</a>
+            <a href="{{ site.baseurl }}/">Founder Blog</a>
+      </div>
+      <div class="nav-controls">
+        <button type="button" class="width-btn" id="widthToggle" aria-pressed="false" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
+        <div class="theme-picker">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" aria-label="Site theme">
+            <option value="ctp-phase-i">CTP Phase I</option>
+            <option value="club-ctp-light">Club CTP Light</option>
+            <option value="club-ctp-medium">Club CTP Medium</option>
+            <option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
+            <option value="club-ctp-dark">Club CTP Dark</option>
+            <option value="calamares">CTP-EOS Calamares</option>
 <option value="eos">CTP-EOS Cynamic</option>
-<option value="eos-light">CTP-EOS Light</option>
-<option value="eos-medium">CTP-EOS Medium</option>
-<option value="eos-medium-dark">CTP-EOS Medium Dark</option>
-<option value="eos-dark">CTP-EOS Dark</option>
-<option value="space-cadet-light">CTP Space Cadet Light</option>
-<option value="space-cadet-medium">CTP Space Cadet Medium</option>
-<option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
-<option value="space-cadet-dark">CTP Space Cadet Dark</option>
+            <option value="eos-light">CTP-EOS Light</option>
+            <option value="eos-medium">CTP-EOS Medium</option>
+            <option value="eos-medium-dark">CTP-EOS Medium Dark</option>
+            <option value="eos-dark">CTP-EOS Dark</option>
+            <option value="space-cadet-light">CTP Space Cadet Light</option>
+            <option value="space-cadet-medium">CTP Space Cadet Medium</option>
+            <option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
+            <option value="space-cadet-dark">CTP Space Cadet Dark</option>
 <option value="founder">CTP Founder</option>
 <option value="founder-light">CTP Founder Light</option>
 <option value="founder-medium">CTP Founder Medium</option>
 <option value="founder-medium-dark">CTP Founder Medium Dark</option>
 <option value="founder-dark">CTP Founder Dark</option>
-<option value="midnight-blue">CTP Midnight Blue</option>
-<option value="midnight" selected>CTP Midnight</option>
-<option value="ctpeteams">CTPETEAMS</option>
-<option value="ctpeteams-ii">CTPETEAMS II</option>
-<option value="ctpenn">CTPENN</option>
-<option value="ctpenn-ii">CTPENN II</option>
-<option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
-<option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
-<option value="ctpix">CTPIX</option>
-<option value="cdomain-light">C-domain Light</option>
-<option value="cdomain-medium">C-domain Medium</option>
-<option value="cdomain-medium-dark">C-domain Medium Dark</option>
-<option value="cdomain-dark">C-domain Dark</option>
-<option value="cdomain-singularity">CTP C-domain Singularity</option>
-<option value="cdomain-singularity-light">CTP C-domain Singularity Light</option>
-<option value="cdomain-singularity-medium">CTP C-domain Singularity Medium</option>
-<option value="cdomain-singularity-medium-dark">CTP C-domain Singularity Medium Dark</option>
-<option value="cdomain-singularity-dark">CTP C-domain Singularity Dark</option>
-<option value="frey-light">Frey Light</option>
-<option value="frey-medium">Frey Medium</option>
-<option value="frey-medium-dark">Frey Medium Dark</option>
-<option value="frey-dark">Frey Dark</option>
-<option value="dark">CTP Dark</option>
-<option value="nuke-dark">CTP Nuke Dark</option>
-<option value="matrix">CTP Matrix</option>
-<option value="amber">CTP Amber</option>
-<option value="catppuccin">CTP Catppuccin</option>
-<option value="cerulean">CTP Cerulean</option>
-<option value="synthwave">CTP Synthwave</option>
-<option value="dracula">CTP Dracula</option>
-<option value="nord">CTP Nord</option>
-<option value="cyberpunk">CTP Cyberpunk</option>
-<option value="tokyonight">CTP Tokyo Night</option>
-<option value="solarized">CTP Solarized</option>
-<option value="void-signal">CTP Void Signal</option>
-<option value="plasma-field">CTP Plasma Field</option>
-<option value="cathode-green">CTP Cathode Green</option>
-<option value="deep-current">CTP Deep Current</option>
-<option value="convergence">CTP Convergence</option>
+            <option value="midnight-blue">CTP Midnight Blue</option>
+            <option value="midnight" selected>CTP Midnight</option>
+            <option value="ctpeteams">CTPETEAMS</option>
+            <option value="ctpeteams-ii">CTPETEAMS II</option>
+            <option value="ctpenn">CTPENN</option>
+            <option value="ctpenn-ii">CTPENN II</option>
+            <option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
+            <option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
+            <option value="ctpix">CTPIX</option>
+            <option value="cdomain-light">C-domain Light</option>
+            <option value="cdomain-medium">C-domain Medium</option>
+            <option value="cdomain-medium-dark">C-domain Medium Dark</option>
+            <option value="cdomain-dark">C-domain Dark</option>
+            <option value="cdomain-singularity">CTP C-domain Singularity</option>
+            <option value="cdomain-singularity-light">CTP C-domain Singularity Light</option>
+            <option value="cdomain-singularity-medium">CTP C-domain Singularity Medium</option>
+            <option value="cdomain-singularity-medium-dark">CTP C-domain Singularity Medium Dark</option>
+            <option value="cdomain-singularity-dark">CTP C-domain Singularity Dark</option>
+            <option value="frey-light">Frey Light</option>
+            <option value="frey-medium">Frey Medium</option>
+            <option value="frey-medium-dark">Frey Medium Dark</option>
+            <option value="frey-dark">Frey Dark</option>
+            <option value="light">CTP Light</option>
+            <option value="medium">CTP Medium</option>
+            <option value="dark">CTP Dark</option>
+            <option value="nuke-dark">CTP Nuke Dark</option>
+            <option value="matrix">CTP Matrix</option>
+            <option value="amber">CTP Amber</option>
+            <option value="catppuccin">CTP Catppuccin</option>
+            <option value="cerulean">CTP Cerulean</option>
+            <option value="synthwave">CTP Synthwave</option>
+            <option value="dracula">CTP Dracula</option>
+            <option value="nord">CTP Nord</option>
+            <option value="cyberpunk">CTP Cyberpunk</option>
+            <option value="tokyonight">CTP Tokyo Night</option>
+            <option value="solarized">CTP Solarized</option>
+            <option value="void-signal">CTP Void Signal</option>
+            <option value="plasma-field">CTP Plasma Field</option>
+            <option value="cathode-green">CTP Cathode Green</option>
+            <option value="deep-current">CTP Deep Current</option>
+            <option value="convergence">CTP Convergence</option>
 <option value="convergence-light">CTP Convergence Light</option>
 <option value="convergence-medium">CTP Convergence Medium</option>
 <option value="convergence-medium-dark">CTP Convergence Medium Dark</option>
@@ -77,4 +158,8 @@
 <option value="l-files-ctp-medium">CTP L-Files Medium</option>
 <option value="l-files-ctp-medium-dark">CTP L-Files Medium Dark</option>
 <option value="l-files-ctp-dark">CTP L-Files Dark</option>
-</select></nav>
+          
+          </select>
+        </div>
+      </div>
+    </nav>

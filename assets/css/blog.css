@@ -1,0 +1,8 @@
+/* Founder blog content only — masthead/nav/footer/theme styling comes
+   from site.css, the main site's full stylesheet copied verbatim. */
+.blog-post-list{list-style:none;margin:0;padding:0}
+.blog-post-list li{padding:12px 0;border-bottom:1px solid var(--line,var(--border-soft,#444))}
+.blog-post-list .date,.blog-meta{opacity:.75;font-size:14px}
+.blog-body p{margin:0 0 14px;overflow-wrap:anywhere}
+.blog-body a{overflow-wrap:anywhere}
+.blog-body img{max-width:100%;height:auto}

@@ -1,18 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="midnight" data-width="nuke">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>{{ page.title }} | FIN-DSP Founder Blog</title>
 <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/themes.css">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
+<link rel="icon" href="/assets/branding/findsp-logo-200x200.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','light','medium','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpeteams-ii','ctpenn','ctpenn-ii','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','cdomain-singularity','cdomain-singularity-light','cdomain-singularity-medium','cdomain-singularity-medium-dark','cdomain-singularity-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];
+var t=localStorage.getItem('findsp-theme');
+if(t&&VALID.indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);
+var w=localStorage.getItem('ctp-width');
+if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
+}catch(e){}})();</script>
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/site.css">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/blog.css">
 <script src="{{ site.baseurl }}/assets/js/theme.js"></script>
 </head>
-<body>
+<body id="top">
+<div class="site-shell">
 {% include header.html %}
-<main class="shell">{{ content }}</main>
+{{ content }}
 {% include footer.html %}
+</div>
 </body>
 </html>

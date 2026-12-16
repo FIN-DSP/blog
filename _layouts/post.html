@@ -2,7 +2,9 @@
 layout: default
 ---
 <article class="module">
-<h1>{{ page.title }}</h1>
-<div class="post-meta">{{ page.date | date: "%B %-d, %Y" }} &middot; Resofactor</div>
+<div class="module-title">{{ page.title }}</div>
+<div class="module-body blog-body">
+<div class="blog-meta">{{ page.date | date: "%B %-d, %Y" }} &middot; Resofactor</div>
 {{ content }}
+</div>
 </article>
