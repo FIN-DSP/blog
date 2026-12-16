@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Write — Founder Blog Editor</title>
+<title>Write — FIN-DSP Founder Blog</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;background:#101c33;border-bottom:3px solid #2f6fd0;position:sticky;top:0;z-index:5}
 header h1{font-size:24px;margin:0;letter-spacing:.04em}
-select,input[type=text],input[type=date],input[type=password],textarea{background:#0b1220;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 12px;font-size:18px}
-select{font-weight:700}
+input[type=text],input[type=date],input[type=password],textarea{background:#0b1220;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 12px;font-size:18px}
 button{background:#1d2c47;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
 button:hover{border-color:#7fb0ef}
 button.primary{background:#2f6fd0;border-color:#7fb0ef;font-size:19px;padding:12px 22px}
@@ -47,12 +46,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 </head>
 <body>
 <header>
-<h1>✎ Founder Blog — Write</h1>
-<select id="blog" aria-label="Blog">
-<option value="ctp-space-systems">CTP Space Systems</option>
-<option value="ctpidm">CTPIDM</option>
-<option value="fin-dsp">FIN-DSP</option>
-</select>
+<h1>✎ FIN-DSP Founder Blog — Write</h1>
 <button id="newPost">＋ New post</button>
 <span class="meta" id="draftState"></span>
 <span style="flex:1"></span>
@@ -65,7 +59,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <input id="title" type="text" placeholder="Post title">
 <div class="row">
 <div><label for="date">Date</label><input id="date" type="date"></div>
-<div><label for="labels">Labels (comma separated)</label><input id="labels" type="text" placeholder="CTP, disclosure"></div>
+<div><label for="labels">Labels (comma separated)</label><input id="labels" type="text" placeholder="comma, separated"></div>
 </div>
 <div class="toolbar" role="toolbar" aria-label="Formatting">
 <button data-cmd="bold"><b>B</b></button>
@@ -91,7 +85,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <div id="status" role="status"></div>
 <details>
 <summary>Direct publish (optional GitHub token)</summary>
-<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click. Paste a fine-grained GitHub token with Contents read/write on the three <b>blog</b> repos. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
+<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click. Paste a fine-grained GitHub token with Contents read/write on the FIN-DSP <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
 <div class="row"><div><input id="token" type="password" placeholder="github_pat_…" autocomplete="off"></div></div>
 <label class="small"><input type="checkbox" id="remember"> Remember token in this browser</label>
 <div class="actions"><button id="directPublish">Publish directly</button><button id="forgetToken">Forget token</button></div>
@@ -113,17 +107,13 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 </main>
 <script>
 "use strict";
-var BLOGS={
-"ctp-space-systems":{org:"CTP-Space-Systems",name:"CTP Space Systems",url:"https://ctp-space-systems.github.io/blog/"},
-"ctpidm":{org:"CTPIDM",name:"CTPIDM",url:"https://ctpidm.github.io/blog/"},
-"fin-dsp":{org:"FIN-DSP",name:"FIN-DSP",url:"https://fin-dsp.github.io/blog/"}};
-var DEFAULT_BLOG="fin-dsp";
+var BLOG={slug:"fin-dsp",org:"FIN-DSP",name:"FIN-DSP",url:"https://fin-dsp.github.io/blog/"};
 var $=function(id){return document.getElementById(id)};
-var blogSel=$("blog"),titleEl=$("title"),dateEl=$("date"),labelsEl=$("labels"),bodyEl=$("body"),srcEl=$("source");
+var titleEl=$("title"),dateEl=$("date"),labelsEl=$("labels"),bodyEl=$("body"),srcEl=$("source");
 var editingPath=null,editingSha=null,sourceMode=false;
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"post"}
-function blog(){return BLOGS[blogSel.value]}
+function blog(){return BLOG}
 function filename(){return editingPath||("_posts/"+(dateEl.value||today())+"-"+slug(titleEl.value)+".md")}
 function cleanHtml(html){var t=document.createElement("template");t.innerHTML=html;
 t.content.querySelectorAll("script,style,iframe,object,embed,form").forEach(function(n){n.remove()});
@@ -142,7 +132,7 @@ $("filename").textContent=filename();
 $("pTitle").textContent=titleEl.value.trim()||"Post title";
 $("pMeta").textContent=(dateEl.value||today())+" · Resofactor · "+blog().name+" Founder Blog";
 $("pBody").innerHTML=bodyHtml()||"<p><i>Write the post…</i></p>"}
-function draftKey(){return "founder-blog-draft-"+blogSel.value}
+function draftKey(){return "founder-blog-draft-"+BLOG.slug}
 function saveDraft(silent){try{localStorage.setItem(draftKey(),JSON.stringify({title:titleEl.value,date:dateEl.value,labels:labelsEl.value,html:bodyHtml(),editingPath:editingPath,editingSha:editingSha,saved:new Date().toISOString()}));
 $("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}catch(e){status("Draft could not save: "+e.message)}}
 var saveTimer=null;
@@ -202,7 +192,6 @@ $("toggleSource").onclick=function(){if(sourceMode){bodyEl.innerHTML=srcEl.value
 else{srcEl.value=bodyEl.innerHTML;bodyEl.style.display="none";srcEl.style.display="block";sourceMode=true}refresh()};
 [titleEl,dateEl,labelsEl].forEach(function(el){el.addEventListener("input",autosave)});
 bodyEl.addEventListener("input",autosave);srcEl.addEventListener("input",autosave);
-blogSel.addEventListener("change",function(){loadDraft();loadPosts();status("Writing for "+blog().name+".")});
 $("newPost").onclick=function(){editingPath=null;editingSha=null;titleEl.value="";labelsEl.value="";dateEl.value=today();bodyEl.innerHTML="";srcEl.value="";saveDraft(true);refresh();titleEl.focus();status("New post.")};
 $("saveDraft").onclick=function(){saveDraft(false)};
 $("clearDraft").onclick=function(){if(confirm("Discard this draft?")){try{localStorage.removeItem(draftKey())}catch(e){}$("newPost").click();status("Draft discarded.")}};
@@ -210,8 +199,6 @@ $("publish").onclick=publish;$("publish2").onclick=publish;$("directPublish").on
 $("copyMd").onclick=async function(){try{await navigator.clipboard.writeText(postFile());status("Post file copied — paste it into "+filename()+" on GitHub.")}catch(e){status("Copy failed: "+e.message)}};
 $("forgetToken").onclick=function(){$("token").value="";try{localStorage.removeItem("founder-blog-gh-token")}catch(e){}status("Token forgotten.")};
 try{var savedToken=localStorage.getItem("founder-blog-gh-token");if(savedToken){$("token").value=savedToken;$("remember").checked=true}}catch(e){}
-if(BLOGS[DEFAULT_BLOG])blogSel.value=DEFAULT_BLOG;
-var q=new URLSearchParams(location.search).get("blog");if(q&&BLOGS[q])blogSel.value=q;
 loadDraft();loadPosts();
 </script>
 </body>
