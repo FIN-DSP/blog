@@ -38,8 +38,18 @@ if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
   font-family:"Rajdhani",Tahoma,Verdana,sans-serif;font-weight:600;font-size:16px;
   letter-spacing:1.5px;text-transform:uppercase}
 #founderEditor button:hover{border-color:var(--hover-border,var(--line));color:var(--btn-text);text-decoration:none}
-#founderEditor button.primary{background:var(--link);border-color:var(--line);color:var(--surface);font-size:17px;padding:10px 22px}
-#founderEditor button.primary:hover{filter:brightness(1.12);color:var(--surface)}
+/* Publish: --link-hover on --surface is the strongest semantic pair in
+   every theme (min 7.24:1 across all 72 themes x 3 sites, checked
+   Dec 16, 2026). The old --link background failed because the site
+   .btn rule forces color:var(--btn-text) !important (pale text on a
+   pale link colour, as low as 1.00:1) — hence !important here, and
+   hover swaps the same pair instead of a brightness filter, so the
+   ratio never drops. */
+#founderEditor button.primary{background:var(--link-hover);border-color:var(--link-hover);
+  color:var(--surface) !important;font-weight:700;font-size:17px;padding:10px 22px}
+#founderEditor button.primary:hover{background:var(--surface);border-color:var(--link-hover);
+  color:var(--link-hover) !important}
+#founderEditor button.primary:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 #founderEditor button.warn{background:var(--btn-bg);border-color:var(--border-soft);color:var(--btn-text)}
 #founderEditor .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #founderEditor .card{margin-bottom:0}
@@ -79,7 +89,11 @@ if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
 #founderEditor #posts li:last-child{border-bottom:none}
 #founderEditor #posts a{color:var(--link)}
 #founderEditor .small{font-size:15px;color:var(--text-2)}
-body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:17px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:17px/1.55 system-ui,Segoe UI,Arial,sans-serif;
+  --text:#f2f6fc;--text-2:#c7d5ea;--heading:#ffffff;--muted:#a9bdd6;--surface:#101b30;
+  --link:#7cc8ff;--link-hover:#ffffff;--line:#7cc8ff;--border-soft:#3a4f78;
+  --btn-bg:#16233c;--btn-text:#f2f6fc;--blue-wash:#101b30;
+  --input-bg:#0e1729;--input-focus:#13213c}
 body.editor-standalone #founderEditor{max-width:980px;margin:0 auto;padding:18px}
 body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 16px}
 </style>
