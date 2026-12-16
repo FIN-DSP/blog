@@ -23,8 +23,17 @@ if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
 <body id="top">
 <div class="site-shell">
 {% include header.html %}
+<div class="layout">
+{% include sidebar-left.html %}
+<main class="col col-center">
 {{ content }}
+</main>
+{% include sidebar-right.html %}
+</div>
 {% include footer.html %}
 </div>
+<script src="/js/sites-rotator.js" defer></script>
+<script src="/js/featured.js" defer></script>
+<script src="/js/findsp-radio.js" defer></script>
 </body>
 </html>

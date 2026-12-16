@@ -3,7 +3,7 @@
 FIN-DSP Founder Blog site
 
 The public founder blog of FIN-DSP, built with Jekyll and wrapped in the
-FIN-DSP site masthead, nav, footer and themes. Header, footer and
+FIN-DSP site masthead, nav, left/right rails, footer and themes. Header, footer and
 stylesheet are copied from the main site source by
 `founder-blogs/build_blogs.py`; the theme bridge shares the main site's
 saved theme (same origin).
