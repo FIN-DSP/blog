@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | FIN-DSP Founder Blog</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/themes.css">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
+<script src="{{ site.baseurl }}/assets/js/theme.js"></script>
+</head>
+<body>
+{% include header.html %}
+<main class="shell">{{ content }}</main>
+{% include footer.html %}
+</body>
+</html>

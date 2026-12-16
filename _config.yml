@@ -1,0 +1,7 @@
+title: FIN-DSP Founder Blog
+description: Founder blog of FIN-DSP, by Resofactor.
+url: "https://fin-dsp.github.io"
+baseurl: "/blog"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+exclude: [README.md]
