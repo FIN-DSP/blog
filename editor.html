@@ -1,59 +1,385 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight" data-width="nuke">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <title>Write — FIN-DSP Founder Blog</title>
+<link rel="icon" href="/assets/branding/findsp-logo-200x200.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','light','medium','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpeteams-ii','ctpenn','ctpenn-ii','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','cdomain-singularity','cdomain-singularity-light','cdomain-singularity-medium','cdomain-singularity-medium-dark','cdomain-singularity-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];
+var t=localStorage.getItem('findsp-theme');
+if(t&&VALID.indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);
+var w=localStorage.getItem('ctp-width');
+if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
+}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/assets/css/site.css">
+<link rel="stylesheet" href="/blog/assets/css/blog.css">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;background:#101c33;border-bottom:3px solid #2f6fd0;position:sticky;top:0;z-index:5}
-header h1{font-size:24px;margin:0;letter-spacing:.04em}
-input[type=text],input[type=date],input[type=password],textarea{background:#0b1220;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 12px;font-size:18px}
-button{background:#1d2c47;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
-button:hover{border-color:#7fb0ef}
-button.primary{background:#2f6fd0;border-color:#7fb0ef;font-size:19px;padding:12px 22px}
-button.warn{background:#5a3410;border-color:#c98a3a}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:0 auto}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-.card{background:#101c33;border:2px solid #2a4066;border-radius:12px;padding:18px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-label:first-child{margin-top:0}
-#title{width:100%;font-size:26px;font-weight:700;padding:14px}
-.row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1;min-width:180px}.row input{width:100%}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
-.toolbar button{min-width:48px;padding:8px 12px}
-#body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
-#body:focus{box-shadow:0 0 0 3px #2f6fd0}
-#body img{max-width:100%}
-#source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
-.meta{opacity:.85;font-size:15px;margin-top:10px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
-#status{font-weight:700;margin-top:14px;min-height:28px}
-#status a{color:#8fc0ff}
-.preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:420px}
-.preview h2{font-size:32px;line-height:1.2;margin:0 0 8px}
-.preview .pmeta{color:#555;margin-bottom:18px}
-.preview img{max-width:100%}
-details{margin-top:18px;border-top:1px solid #2a4066;padding-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:18px}
-#posts{list-style:none;padding:0;margin:10px 0}
-#posts li{padding:10px 0;border-bottom:1px solid #2a4066;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#posts a{color:#8fc0ff}
-.small{font-size:15px;opacity:.9}
+#founderEditor{font-size:18px;line-height:1.55}
+#founderEditor *{box-sizing:border-box}
+#founderEditor .editor-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+#founderEditor input[type=text],#founderEditor input[type=date],#founderEditor input[type=password],#founderEditor textarea{background:var(--bg,#0b1220);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 12px;font-size:18px}
+#founderEditor button{background:var(--surface,#1d2c47);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
+#founderEditor button:hover{border-color:var(--link-hover,#7fb0ef)}
+#founderEditor button.primary{background:var(--link,#2f6fd0);border-color:var(--link-hover,#7fb0ef);color:#fff;font-size:19px;padding:12px 22px}
+#founderEditor button.warn{background:#5a3410;border-color:#c98a3a;color:#fff}
+#founderEditor .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#founderEditor .card{background:var(--surface,#101c33);border:2px solid var(--border-soft,#2a4066);border-radius:12px;padding:18px}
+#founderEditor label{display:block;font-weight:700;margin:14px 0 6px}
+#founderEditor label:first-child{margin-top:0}
+#founderEditor #title{width:100%;font-size:26px;font-weight:700;padding:14px}
+#founderEditor .row{display:flex;flex-wrap:wrap;gap:12px}
+#founderEditor .row>div{flex:1;min-width:180px}
+#founderEditor .row input{width:100%}
+#founderEditor .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+#founderEditor .toolbar button{min-width:48px;padding:8px 12px}
+#founderEditor #body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
+#founderEditor #body:focus{box-shadow:0 0 0 3px var(--link,#2f6fd0)}
+#founderEditor #body.dragover{box-shadow:0 0 0 4px var(--link-hover,#7fb0ef)}
+#founderEditor #body img{max-width:100%;height:auto}
+#founderEditor #source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
+#founderEditor .meta{opacity:.85;font-size:15px;margin-top:10px}
+#founderEditor .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+#founderEditor #status{font-weight:700;margin-top:14px;min-height:28px;overflow-wrap:anywhere}
+#founderEditor #status a{color:var(--link-hover,#8fc0ff)}
+#founderEditor .preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:300px;overflow-wrap:anywhere}
+#founderEditor .preview h2{font-size:32px;line-height:1.2;margin:0 0 8px;color:#111}
+#founderEditor .preview .pmeta{color:#555;margin-bottom:18px}
+#founderEditor .preview img{max-width:100%;height:auto}
+#founderEditor details{margin-top:18px;border-top:1px solid var(--border-soft,#2a4066);padding-top:12px}
+#founderEditor summary{cursor:pointer;font-weight:700;font-size:18px}
+#founderEditor #posts{list-style:none;padding:0;margin:10px 0}
+#founderEditor #posts li{padding:10px 0;border-bottom:1px solid var(--border-soft,#2a4066);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#founderEditor #posts a{color:var(--link-hover,#8fc0ff)}
+#founderEditor .small{font-size:15px;opacity:.9}
+body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+body.editor-standalone #founderEditor{max-width:980px;margin:0 auto;padding:18px}
+body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 16px}
 </style>
+<script src="/blog/assets/js/theme.js"></script>
 </head>
-<body>
-<header>
-<h1>✎ FIN-DSP Founder Blog — Write</h1>
+<body id="top">
+<div class="site-shell">
+<header class="masthead">
+      <div class="logo-mark" role="img" aria-label="FIN-DSP"><img src="/assets/branding/findsp-logo-200x200-400.jpg" alt="FIN-DSP" /></div>
+      <div class="wordmark">
+        <div class="name">FIN-DSP</div>
+        <div class="tag">Music industry news and audio software discovery.</div>
+      </div>
+      <div class="head-right signin-area">
+        <span id="findspMsg"></span>
+        <span id="findspBell"></span>
+        <div id="findspAuth"><a class="signin-btn" href="/wall/">Sign in with GitHub</a></div>
+        <a class="join-btn" href="https://github.com/signup" target="_blank" rel="noopener">Join</a>
+        <div class="signin-note">Sign in with GitHub — no new account, no new password.</div>
+      </div>
+      <style>
+        /* Header sign-in (phases 0–1). Lives in the masthead, top right,
+           on every page. The masthead is dark in most themes, so the auth
+           controls use fixed near-white text here (same principle as the
+           nav bar's hardcoded #f5f7fa) — NOT the theme text variables,
+           which go dark in light themes and vanish on the black masthead.
+           The 11 light-masthead themes get their dark text back via
+           overrides in assets/css/main.css (see "Masthead auth"). */
+        #findspAuth { position: relative; display: inline-block; margin-right: 8px; }
+        #findspAuth .signin-btn { margin-right: 0; cursor: pointer; font: inherit; }
+        .auth-me { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .auth-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.38); display: block; }
+        .auth-name { font-weight: bold; font-size: 12.5px; color: #f5f7fa; text-shadow: none; }
+        .auth-wall { font-size: 12.5px; font-weight: bold; color: #f5f7fa; text-decoration: none; }
+        .auth-wall:hover { text-decoration: underline; }
+        .auth-signout { background: none; border: 1px solid rgba(255,255,255,.38); color: #f5f7fa; border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+        .auth-note { font-size: 12px; color: #f5f7fa; margin: 0 0 6px; text-shadow: none; }
+        .auth-code { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 320px; max-width: 86vw; text-align: left; background: var(--surface); border: 1px solid var(--border-soft); padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+        .auth-code-label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px; }
+        .auth-code-value { font-family: "Share Tech Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--heading); margin: 0 0 10px; }
+        .auth-code p { color: var(--text-2); margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+        .auth-wait { font-size: 13px; color: var(--muted); }
+        .auth-cancel { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        /* Notifications bell (Dec 13, 2026). Same masthead rule as the
+           auth controls: fixed near-white by default; the 11
+           light-masthead themes restore dark text in main.css
+           ("Masthead auth"). The dropdown panel itself uses theme
+           surface variables, like .auth-code. The badge is red with
+           white text in every theme — it reads on dark and light
+           mastheads alike. */
+        #findspMsg { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspMsg:empty { margin-right: 0; }
+        #findspBell { position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        #findspBell:empty { margin-right: 0; }
+        .bell-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #f5f7fa; cursor: pointer; }
+        .bell-btn:hover { border-color: rgba(255,255,255,.75); }
+        .bell-badge { position: absolute; top: -5px; right: -6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #d92d20; color: #ffffff; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; }
+        .bell-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 70; width: 360px; max-width: 92vw; text-align: left; background: var(--surface); color: var(--text); text-shadow: none; border: 1px solid var(--border-soft); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+        .bell-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border-soft); }
+        .bell-title { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); }
+        .bell-markall { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--text); text-decoration: underline; cursor: pointer; }
+        .bell-markall:hover { text-decoration: underline; }
+        .bell-list { max-height: 60vh; overflow-y: auto; }
+        .bell-item { display: block; padding: 10px 14px; border-top: 1px solid var(--border-faint); color: var(--text); text-decoration: none; }
+        .bell-item:first-child { border-top: 0; }
+        .bell-item:hover { background: var(--blue-wash); text-decoration: none; }
+        .bell-item-main { display: block; min-width: 0; }
+        .bell-reason { display: block; font-family: "Share Tech Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .bell-subject { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+        .bell-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+        .bell-empty { font-size: 13.5px; color: var(--muted); margin: 0; padding: 14px; }
+        .bell-hint { padding: 14px; }
+        .bell-hint p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; margin: 0 0 10px; }
+        .bell-again { background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        @media (max-width: 720px) { .auth-code-value { font-size: 20px; letter-spacing: 2px; } }
+      </style>
+    </header>
+<nav class="topnav" aria-label="Main navigation">
+      <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/discovery.html">Discovery</a>
+      <a href="/syndication.html">Syndication</a>
+      <a href="/music-search.html">Music</a>
+      <a href="/freesound.html">Sounds</a>
+      <a href="/active-projects.html">Projects</a>
+      <a href="/mod-player.html">Mod Player</a>
+      <a href="/docs/">Site Manual</a>
+      <a href="/about.html">About</a>
+            <a href="/blog/">Founder Blog</a>
+      <a href="/blog/editor.html">✎ Write</a>
+      </div>
+      <div class="nav-controls">
+        <button type="button" class="width-btn" id="widthToggle" aria-pressed="false" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
+        <div class="theme-picker">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" aria-label="Site theme">
+            <option value="ctp-phase-i">CTP Phase I</option>
+            <option value="club-ctp-light">Club CTP Light</option>
+            <option value="club-ctp-medium">Club CTP Medium</option>
+            <option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
+            <option value="club-ctp-dark">Club CTP Dark</option>
+            <option value="calamares">CTP-EOS Calamares</option>
+<option value="eos">CTP-EOS Cynamic</option>
+            <option value="eos-light">CTP-EOS Light</option>
+            <option value="eos-medium">CTP-EOS Medium</option>
+            <option value="eos-medium-dark">CTP-EOS Medium Dark</option>
+            <option value="eos-dark">CTP-EOS Dark</option>
+            <option value="space-cadet-light">CTP Space Cadet Light</option>
+            <option value="space-cadet-medium">CTP Space Cadet Medium</option>
+            <option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
+            <option value="space-cadet-dark">CTP Space Cadet Dark</option>
+<option value="founder">CTP Founder</option>
+<option value="founder-light">CTP Founder Light</option>
+<option value="founder-medium">CTP Founder Medium</option>
+<option value="founder-medium-dark">CTP Founder Medium Dark</option>
+<option value="founder-dark">CTP Founder Dark</option>
+            <option value="midnight-blue">CTP Midnight Blue</option>
+            <option value="midnight" selected>CTP Midnight</option>
+            <option value="ctpeteams">CTPETEAMS</option>
+            <option value="ctpeteams-ii">CTPETEAMS II</option>
+            <option value="ctpenn">CTPENN</option>
+            <option value="ctpenn-ii">CTPENN II</option>
+            <option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
+            <option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
+            <option value="ctpix">CTPIX</option>
+            <option value="cdomain-light">C-domain Light</option>
+            <option value="cdomain-medium">C-domain Medium</option>
+            <option value="cdomain-medium-dark">C-domain Medium Dark</option>
+            <option value="cdomain-dark">C-domain Dark</option>
+            <option value="cdomain-singularity">CTP C-domain Singularity</option>
+            <option value="cdomain-singularity-light">CTP C-domain Singularity Light</option>
+            <option value="cdomain-singularity-medium">CTP C-domain Singularity Medium</option>
+            <option value="cdomain-singularity-medium-dark">CTP C-domain Singularity Medium Dark</option>
+            <option value="cdomain-singularity-dark">CTP C-domain Singularity Dark</option>
+            <option value="frey-light">Frey Light</option>
+            <option value="frey-medium">Frey Medium</option>
+            <option value="frey-medium-dark">Frey Medium Dark</option>
+            <option value="frey-dark">Frey Dark</option>
+            <option value="light">CTP Light</option>
+            <option value="medium">CTP Medium</option>
+            <option value="dark">CTP Dark</option>
+            <option value="nuke-dark">CTP Nuke Dark</option>
+            <option value="matrix">CTP Matrix</option>
+            <option value="amber">CTP Amber</option>
+            <option value="catppuccin">CTP Catppuccin</option>
+            <option value="cerulean">CTP Cerulean</option>
+            <option value="synthwave">CTP Synthwave</option>
+            <option value="dracula">CTP Dracula</option>
+            <option value="nord">CTP Nord</option>
+            <option value="cyberpunk">CTP Cyberpunk</option>
+            <option value="tokyonight">CTP Tokyo Night</option>
+            <option value="solarized">CTP Solarized</option>
+            <option value="void-signal">CTP Void Signal</option>
+            <option value="plasma-field">CTP Plasma Field</option>
+            <option value="cathode-green">CTP Cathode Green</option>
+            <option value="deep-current">CTP Deep Current</option>
+            <option value="convergence">CTP Convergence</option>
+<option value="convergence-light">CTP Convergence Light</option>
+<option value="convergence-medium">CTP Convergence Medium</option>
+<option value="convergence-medium-dark">CTP Convergence Medium Dark</option>
+<option value="convergence-dark">CTP Convergence Dark</option>
+<option value="corporate">CTP Corporate</option>
+<option value="l-files-dark">CTP L-Files News Dark</option>
+<option value="l-files-white">CTP L-Files News Light</option>
+<option value="l-files-ctp-light">CTP L-Files Light</option>
+<option value="l-files-ctp-medium">CTP L-Files Medium</option>
+<option value="l-files-ctp-medium-dark">CTP L-Files Medium Dark</option>
+<option value="l-files-ctp-dark">CTP L-Files Dark</option>
+          
+          </select>
+        </div>
+      </div>
+    </nav>
+
+<div class="layout">
+<aside class="col col-left">
+        <section class="module" aria-label="FIN-DSP Organization">
+          <div class="module-title">FIN-DSP Organization</div>
+          <div class="module-body" style="line-height:0;"><a href="https://github.com/FIN-DSP" target="_blank" rel="noopener" title="FIN-DSP on GitHub — visit the organization page"><img src="/assets/branding/findsp-logo-200x200-400.jpg" alt="FIN-DSP" width="200" height="200" loading="lazy" style="display:block; width:100%; height:auto;" /></a></div>
+        </section>
+        <section class="module" aria-label="Main menu">
+          <div class="module-title">Main Menu</div>
+          <ul class="menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/community/">Community</a></li>
+            <li><a href="/discovery.html">GitHub Discovery</a></li>
+            <li><a href="/ai-daw.html">AI DAW</a></li>
+            <li><a href="/syndication.html">Syndication</a></li>
+            <li><a href="/signal-flow/">Signal Flow</a></li>
+            <li><a href="/blog/">Founder Blog</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#submit">Submit a Project</a></li>
+            <li><a href="#featured">Featured FIN-DSP Project</a></li>
+            <li><a href="/about.html">About FIN-DSP</a></li>
+            <li><a href="/music-search.html">Music Search &amp; Preview</a></li>
+            <li><a href="/freesound.html">Freesound Search &amp; Preview</a></li>
+            <li><a href="/active-projects.html">Active Projects</a></li>
+            <li><a href="/research.html">Research</a></li>
+            <li><a href="/trackers/">Trackers</a></li>
+            <li><a href="/mod-player.html">Mod Player</a></li>
+            <li><a href="#tags">Tags</a></li>
+            <li><a href="/dev-record/">Dev Record</a></li>
+          </ul>
+        </section>
+
+
+        
+<section class="module" id="about" aria-label="About FIN-DSP">
+          <div class="module-title">About FIN-DSP</div>
+          <div class="module-body">
+            <p>FINDSP is the audio research and music-technology division of CTP-EOS Linux, operating within the broader CTP / CTP Energy ecosystem.</p>
+            <p>We design and develop advanced audio software technologies for modern production environments, supporting most major DAWs through VST2 / VST3 formats. Our work emphasizes vanguard, experimental, and forward-looking VST / VSTi concepts rather than conventional commodity plugins.</p>
+            <p><a href="/about.html">Read the full About — project focus, hardware exploration, and the founder →</a></p>
+          </div>
+        </section>
+
+
+        <section class="module" id="categories" aria-label="Categories">
+          <div class="module-title">Categories</div>
+          <ul class="menu" id="catMenu">
+            <li><a href="/discovery.html#latest" data-category="" class="is-active">All Categories</a></li>
+            <li><a href="/discovery.html#latest" data-category="Plugins">Plugins</a></li>
+            <li><a href="/discovery.html#latest" data-category="DSP">DSP</a></li>
+            <li><a href="/discovery.html#latest" data-category="Synthesizers">Synthesizers</a></li>
+            <li><a href="/discovery.html#latest" data-category="Effects">Effects</a></li>
+            <li><a href="/discovery.html#latest" data-category="Audio Engines">Audio Engines</a></li>
+            <li><a href="/discovery.html#latest" data-category="DAWs">DAWs</a></li>
+            <li><a href="/discovery.html#latest" data-category="Libraries">Libraries</a></li>
+            <li><a href="/discovery.html#latest" data-category="Frameworks">Frameworks</a></li>
+            <li><a href="/discovery.html#latest" data-category="Tools">Tools</a></li>
+          </ul>
+        </section>
+
+
+        <section class="module" id="ctp-ads" aria-label="CTP Ads">
+          <div class="module-title">CTP Ads</div>
+          <div class="module-body" style="padding:0">
+            <style>
+              .sky-rot{position:relative;width:100%;aspect-ratio:154/638;overflow:hidden}
+              .sky-rot a{position:absolute;inset:0;display:block;line-height:0;opacity:0;pointer-events:none;transition:opacity 1.5s ease}
+              .sky-rot a.on{opacity:1;pointer-events:auto}
+              .sky-rot img{display:block;width:100%;height:auto}
+            </style>
+            <div class="sky-rot">
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-nh-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-nh-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-hc-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-hc-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638"  /></picture>
+              </a>
+              <a href="https://grind-ridder.printify.me/products" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — Dark art on heavy tees">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/grind-ridder-skyscraper-1-154.jpg" /><img data-src="/assets/branding/grind-ridder-skyscraper-1.jpg" alt="Grind Ridder — Dark art on heavy tees" width="154" height="638"    /></picture>
+              </a>
+              <a href="https://grind-ridder.printify.me/collection/full-front" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — Horror and surreal on your chest">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/grind-ridder-skyscraper-2-154.jpg" /><img data-src="/assets/branding/grind-ridder-skyscraper-2.jpg" alt="Grind Ridder — Horror and surreal on your chest" width="154" height="638"    /></picture>
+              </a>
+              <a href="https://grind-ridder.printify.me/collection/classic" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — For misfits and aliens">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/grind-ridder-skyscraper-3-154.jpg" /><img data-src="/assets/branding/grind-ridder-skyscraper-3.jpg" alt="Grind Ridder — For misfits and aliens" width="154" height="638"    /></picture>
+              </a>
+              <a href="https://grind-ridder.printify.me/" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — Art for the misfits of tomorrow">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/grind-ridder-skyscraper-4-154.jpg" /><img data-src="/assets/branding/grind-ridder-skyscraper-4.jpg" alt="Grind Ridder — Art for the misfits of tomorrow" width="154" height="638"    /></picture>
+              </a>
+              <a href="https://grind-ridder.printify.me/products" target="_blank" rel="noopener noreferrer" aria-label="Grind Ridder — It sees you before you see it.">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/grind-ridder-skyscraper-5-154.jpg" /><img data-src="/assets/branding/grind-ridder-skyscraper-5.jpg" alt="Grind Ridder — It sees you before you see it." width="154" height="638"    /></picture>
+              </a>
+            </div>
+            <script>
+            (function(){
+              var rot=document.querySelector('.sky-rot');
+              if(!rot) return;
+              var items=rot.querySelectorAll('a');
+              if(items.length<2) return;
+              function load(a){ var s=a.querySelector('source'); if(s&&s.hasAttribute('data-srcset')){ s.setAttribute('srcset',s.getAttribute('data-srcset')); s.removeAttribute('data-srcset'); } var im=a.querySelector('img'); if(im&&im.hasAttribute('data-src')){ im.setAttribute('src',im.getAttribute('data-src')); im.removeAttribute('data-src'); } }
+              var cur=Math.floor(Math.random()*items.length);
+              items[cur].classList.add('on');
+
+              load(items[cur]);
+              setInterval(function(){
+                var next;
+                do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+
+              load(items[next]);
+                items[cur].classList.remove('on');
+                items[next].classList.add('on');
+                cur=next;
+              },6000);
+            })();
+            </script>
+          </div>
+        </section>
+
+        <section class="module" aria-label="CTPVerse Sites">
+          <div class="module-title">CTPVerse Sites</div>
+          <div class="module-body" style="line-height:0;"><a id="ctpverse-sites-rotator-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse" aria-label="CTPVerse"><img id="ctpverse-sites-rotator-img" src="/assets/sites/ctpverse-org-avatar-mobile.jpg" alt="CTPVerse" width="360" height="360" loading="lazy" style="display:block; width:100%; height:auto;" /></a></div>
+        </section>
+      </aside>
+
+<main class="col col-center">
+<section class="module">
+<div class="module-title editor-title">✎ Write — FIN-DSP Founder Blog</div>
+<div class="module-body">
+<div id="founderEditor">
+
+<div class="editor-bar">
 <button id="newPost">＋ New post</button>
 <span class="meta" id="draftState"></span>
 <span style="flex:1"></span>
 <button id="saveDraft">Save draft</button>
 <button class="primary" id="publish">Publish ▸</button>
-</header>
-<main>
+</div>
+<div class="editor-grid">
 <section class="card">
 <label for="title">Title</label>
 <input id="title" type="text" placeholder="Post title">
@@ -71,9 +397,12 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-cmd="insertOrderedList">1. List</button>
 <button id="linkBtn">🔗 Link</button>
 <button id="imgBtn">🖼 Image</button>
+<button id="imgUrlBtn">Image URL</button>
 <button data-cmd="removeFormat">Clear</button>
 <button id="toggleSource">&lt;/&gt; HTML</button>
 </div>
+<input id="imgFile" type="file" accept="image/*" multiple hidden>
+<p class="small">🖼 Image uploads a file from your device — or drag &amp; drop / paste an image into the post. <b>Publish directly</b> uploads image files to this blog; normal Publish embeds small images in the post itself.</p>
 <div id="body" contenteditable="true" aria-label="Post body"></div>
 <textarea id="source" aria-label="HTML source"></textarea>
 <div class="meta"><span id="words">0 words</span> · File: <span id="filename"></span></div>
@@ -85,7 +414,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <div id="status" role="status"></div>
 <details>
 <summary>Direct publish (optional GitHub token)</summary>
-<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click. Paste a fine-grained GitHub token with Contents read/write on the FIN-DSP <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
+<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click and uploads your image files to <b>assets/images/</b> in the FIN-DSP blog repo. Paste a fine-grained GitHub token with Contents read/write on the FIN-DSP <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
 <div class="row"><div><input id="token" type="password" placeholder="github_pat_…" autocomplete="off"></div></div>
 <label class="small"><input type="checkbox" id="remember"> Remember token in this browser</label>
 <div class="actions"><button id="directPublish">Publish directly</button><button id="forgetToken">Forget token</button></div>
@@ -104,7 +433,184 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 </div>
 <p class="small">Preview is the post content. On the live blog it sits inside the site header, menus and outside modules, in your saved theme.</p>
 </section>
+</div>
+
+</div>
+</div>
+</section>
 </main>
+<aside class="col col-right">
+                
+
+<section class="module" id="findsp-radio" aria-label="FIN-DSP Radio">
+          <div class="module-title">FIN-DSP Radio</div>
+          <div class="module-body">
+            <div class="mp-label">Now Playing</div>
+            <div class="mp-station-row">
+              <button type="button" class="mp-nav" id="mpPrev" aria-label="Previous station">&#8249;</button>
+              <div class="mp-channel-wrap">
+                <div class="mp-channel" id="mpChannel">Aphex Twin Radio</div>
+                <div class="mp-genre" id="mpGenre">IDM / Ambient Techno / Drill 'n' Bass · laut.fm</div>
+              </div>
+              <button type="button" class="mp-nav" id="mpNext" aria-label="Next station">&#8250;</button>
+            </div>
+            <div class="mp-eq" id="mpEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mp-track" id="mpTrack"><span style="color:var(--muted);">Press play — live radio, no playlist, no skip.</span></div>
+            <div class="mp-controls">
+              <button type="button" class="mp-play" id="mpPlayBtn" aria-label="Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true" id="mpPlayIcon"><path d="M7 4.5v15l13-7.5z"/></svg>
+              </button>
+              <button type="button" class="mp-stop" id="mpStopBtn" aria-label="Stop">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg>
+              </button>
+              <span class="mp-state" id="mpState">Ready</span>
+            </div>
+            <div class="mp-vol">
+              <label for="mpVol">Volume</label>
+              <input type="range" id="mpVol" min="0" max="100" value="80" />
+            </div>
+            <div class="mp-status" id="mpStatus">Stream loaded — press play</div>
+            <div class="mp-source" id="mpSource">stream.laut.fm/aphex-twin-radio</div>
+            <div class="mp-list" id="mpList" aria-label="All stations"></div>
+            <audio id="mpAudio" preload="none"></audio>
+          </div>
+        </section>
+
+        <section class="module" id="featured" aria-label="Featured FIN-DSP project">
+          <div class="module-title">Featured FIN-DSP Project</div>
+          <div class="module-body">
+            <div class="featured">
+              <a class="f-thumb" href="/discovery.html?project=FIN-DSP/tutka" title="FIN-DSP/tutka · own screenshot"><img src="https://raw.githubusercontent.com/FIN-DSP/tutka/main/images/tutka_screenshot.png" alt="Tutka" loading="lazy" onerror="this.closest('.f-thumb').style.display='none'" /></a>
+              <div class="f-text">
+                <h3><a href="/discovery.html?project=FIN-DSP/tutka">Tutka</a></h3>
+                <p>Tutka is a free (as in freedom) tracker style MIDI sequencer for GNU/Linux and Mac OS X.</p>
+                <p class="spec"><b>Type:</b> Tracker-style MIDI sequencer<br /><b>Language:</b> C++<br /><b>Source:</b> FIN-DSP on GitHub</p>
+                <a class="btn" href="/discovery.html?project=FIN-DSP/tutka">View project</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module" id="submit" aria-label="Submit a project">
+          <div class="module-title">Submit a Project</div>
+          <div class="module-body">
+            <p><b>Got an audio project? Get it listed.</b></p>
+            <p>FIN-DSP lists new audio software projects as they appear — plugins, DSP, synthesizers, effects, audio engines, DAWs, libraries, frameworks, and tools.</p>
+            <p>To get your project listed, open an issue on the FIN-DSP org on GitHub with your repository link. The automated discovery engine is in development and will find new audio projects on GitHub and list them here.</p>
+            <p>There is no submission form yet — contact runs through the org.</p>
+            <a class="btn" href="https://github.com/FIN-DSP" target="_blank" rel="noopener">FIN-DSP on GitHub</a>
+          </div>
+        </section>
+
+        
+
+        <section class="module" id="tags" aria-label="Tags">
+          <div class="module-title">Tags</div>
+          <div class="module-body">
+            <div class="tag-cloud" id="tagCloud">
+              <a href="/discovery.html#latest" data-category="Plugins">Plugins</a>
+              <a href="/discovery.html#latest" data-category="DSP">DSP</a>
+              <a href="/discovery.html#latest" data-category="Synthesizers">Synthesizers</a>
+              <a href="/discovery.html#latest" data-category="Effects">Effects</a>
+              <a href="/discovery.html#latest" data-category="Audio Engines">Audio Engines</a>
+              <a href="/discovery.html#latest" data-category="DAWs">DAWs</a>
+              <a href="/discovery.html#latest" data-category="Libraries">Libraries</a>
+              <a href="/discovery.html#latest" data-category="Frameworks">Frameworks</a>
+              <a href="/discovery.html#latest" data-category="Tools">Tools</a>
+              <a href="/discovery.html#latest" data-search="FIN-DSP">FIN-DSP</a>
+              <a href="/discovery.html#latest" data-search="VST">VST</a>
+              <a href="/discovery.html#latest" data-search="MIDI">MIDI</a>
+              <a href="/discovery.html#latest" data-search="Open Source">Open Source</a>
+            </div>
+          </div>
+        </section>
+<section class="module" id="linkedin" aria-label="CTPVerse LinkedIn pages">
+          <div class="module-title">CTPVerse LinkedIn Pages</div>
+          <div class="module-body">
+            <p style="margin:0 0 10px; color:var(--muted); font-size:13px;">Every CTPVerse page on LinkedIn — company and showcase pages, grouped by division.</p>
+            <div class="li-group">
+              <h4>Core &amp; Energy</h4>
+              <a href="https://www.linkedin.com/company/ctp-energy/" target="_blank" rel="noopener">CTP Energy™</a>
+              <a href="https://www.linkedin.com/company/ctp-energy-drinks" target="_blank" rel="noopener">CTP Energy Drinks™ (CTPED)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-energy-computers" target="_blank" rel="noopener">CTP Energy Computers™ (CTPEC)</a>
+            </div>
+            <div class="li-group">
+              <h4>Software &amp; Operating Systems</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-eos/" target="_blank" rel="noopener">CTP-EOS™</a>
+              <a href="https://www.linkedin.com/showcase/ce-os/" target="_blank" rel="noopener">CE-OS™ (CEOS)</a>
+              <a href="https://linkedin.com/company/ctpeswg" target="_blank" rel="noopener">CTP Energy Software Group™</a>
+              <a href="https://linkedin.com/showcase/ctpeteams" target="_blank" rel="noopener">CTPETEAMS™</a>
+              <a href="http://linkedin.com/showcase/ctuxp" target="_blank" rel="noopener">CTuxP™</a>
+              <a href="https://www.linkedin.com/company/findsp" target="_blank" rel="noopener">FINDSP™</a>
+            </div>
+            <div class="li-group">
+              <h4>Education</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-university/" target="_blank" rel="noopener">CTP University™ (CTPU)</a>
+              <a href="https://www.linkedin.com/company/ctpesot" target="_blank" rel="noopener">CTP Energy School of Thought™ (CTPESOT)</a>
+              <a href="https://www.linkedin.com/company/oort-order" target="_blank" rel="noopener">Ontological Order of the Resonant Triad™ (OORT)</a>
+            </div>
+            <div class="li-group">
+              <h4>Space, Research &amp; Projects</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-space-systems" target="_blank" rel="noopener">CTP Space Systems™ (CTPSS)</a>
+              <a href="https://linkedin.com/showcase/ctp-seti" target="_blank" rel="noopener">CTP SETI™ (CTPSETI)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-matsci" target="_blank" rel="noopener">CTP Materials Sciences™ (CTPMATSci)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-tgp" target="_blank" rel="noopener">CTP: The Great Pyramid Project &amp; Campus™ (CTPTGPPC)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-mesa/" target="_blank" rel="noopener">CTP Mesa™ (CTPEMESA)</a>
+            </div>
+            <div class="li-group">
+              <h4>Living, Health &amp; Community</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-homes" target="_blank" rel="noopener">CTP Homes™ (CTPH)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-holistic-centers/" target="_blank" rel="noopener">CTP Holistic Centers™ (CTPHC)</a>
+              <a href="https://www.linkedin.com/company/ctples" target="_blank" rel="noopener">CTP Longevity Exogenous Systems™ (CTPLES)</a>
+              <a href="https://www.linkedin.com/company/ctp-ess-ric" target="_blank" rel="noopener">CTP Energy Social Services &amp; Reintegration Centers™ (CTPSSRC)</a>
+              <a href="https://www.linkedin.com/company/ctp-eros" target="_blank" rel="noopener">CTP EROS™ (CTPEROS)</a>
+            </div>
+            <div class="li-group">
+              <h4>Media, Sport &amp; Order</h4>
+              <a href="https://linkedin.com/company/ctp-entertainment" target="_blank" rel="noopener">CTP Entertainment™ (CTPENT)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-sports" target="_blank" rel="noopener">CTP Sports™ (CTPS)</a>
+            </div>
+          </div>
+        </section>
+<section class="module" id="club" aria-label="Club CTP">
+          <div class="module-title">Club CTP</div>
+          <div class="module-body">
+            <ul class="lineup" style="margin-top:0; border-top:none;">
+              <li><b>Explorer</b> <span class="role">— Free</span></li>
+              <li><b>Member · Bronze</b> <span class="role">— $5/mo</span></li>
+              <li><b>Premium · Silver</b> <span class="role">— $15/mo</span></li>
+              <li><b>Patron · Gold</b> <span class="role">— $50/mo</span></li>
+              <li><b>Founder's Circle · Platinum</b> <span class="role">— Custom</span></li>
+            </ul>
+            <p style="margin-top:10px;"><a href="https://club-ctp.github.io/" target="_blank" rel="noopener">See the tiers</a></p>
+          </div>
+        </section>
+
+<section class="module" id="support-ctp-paypal" aria-label="Support CTP via PayPal">
+          <div class="module-title">Support CTP — PayPal</div>
+          <a class="paypal-logo-link" href="https://www.paypal.com/donate?business=ctpenergy@gmail.com" target="_blank" rel="noopener" aria-label="Donate to CTP via PayPal"><span class="paypal-logo" aria-hidden="true"><span class="paypal-mark"><span class="pp pp-dark">P</span><span class="pp pp-light">P</span></span><span class="paypal-word"><span class="pay">Pay</span><span class="pal">Pal</span></span></span></a>
+          <p class="support-subtitle">A separate campaign — direct support via PayPal.</p>
+          <div class="module-body support-body">
+            <p>Support the work directly via PayPal.</p>
+            <p class="support-actions"><a class="btn btn-primary" href="https://www.paypal.com/donate?business=ctpenergy@gmail.com" target="_blank" rel="noopener">Support via PayPal</a></p>
+          </div>
+        </section>
+</aside>
+
+</div>
+<footer class="site-foot">
+      <span class="f-tag"><b>FIN-DSP</b> — Music industry news and audio software discovery.</span>
+      <span>Home: <a href="https://fin-dsp.github.io/">fin-dsp.github.io</a></span>
+      <span><a href="/legal.html">Legal</a></span>
+      <span>Contact: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></span>
+      <span>Media: <a href="mailto:media@ctp-energy.com">media@ctp-energy.com</a></span>
+      <span class="f-right">Open-source audio DSP · FIN-DSP</span>
+    </footer>
+
+</div>
+<script src="/js/sites-rotator.js" defer></script>
+<script src="/js/featured.js" defer></script>
+<script src="/js/findsp-radio.js" defer></script>
 <script>
 "use strict";
 var BLOG={slug:"fin-dsp",org:"FIN-DSP",name:"FIN-DSP",url:"https://fin-dsp.github.io/blog/"};
@@ -121,10 +627,11 @@ t.content.querySelectorAll("*").forEach(function(n){Array.from(n.attributes).for
 if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)})});
 return t.innerHTML.trim()}
 function bodyHtml(){return cleanHtml(sourceMode?srcEl.value:bodyEl.innerHTML)}
-function postFile(){var tags=labelsEl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+function postFileWith(html){var tags=labelsEl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);
 var fm="---\nlayout: post\ntitle: "+JSON.stringify(titleEl.value.trim()||"Untitled")+"\ndate: "+(dateEl.value||today())+"\n";
 if(tags.length)fm+="tags: ["+tags.map(function(t){return JSON.stringify(t)}).join(", ")+"]\n";
-return fm+"---\n\n"+bodyHtml()+"\n"}
+return fm+"---\n\n"+html+"\n"}
+function postFile(){return postFileWith(bodyHtml())}
 function status(html){$("status").innerHTML=html}
 function refresh(){var text=(sourceMode?srcEl.value:bodyEl.innerText)||"";
 $("words").textContent=(text.trim()?text.trim().split(/\s+/).length:0)+" words";
@@ -134,7 +641,9 @@ $("pMeta").textContent=(dateEl.value||today())+" · Resofactor · "+blog().name+
 $("pBody").innerHTML=bodyHtml()||"<p><i>Write the post…</i></p>"}
 function draftKey(){return "founder-blog-draft-"+BLOG.slug}
 function saveDraft(silent){try{localStorage.setItem(draftKey(),JSON.stringify({title:titleEl.value,date:dateEl.value,labels:labelsEl.value,html:bodyHtml(),editingPath:editingPath,editingSha:editingSha,saved:new Date().toISOString()}));
-$("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}catch(e){status("Draft could not save: "+e.message)}}
+$("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}
+catch(e){$("draftState").textContent="Draft too big to autosave (image) — publish or copy soon";
+if(!silent)status("Draft could not save (browser storage full, likely the image): "+e.message)}}
 var saveTimer=null;
 function autosave(){refresh();clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveDraft(true)},800)}
 function loadDraft(){editingPath=null;editingSha=null;
@@ -143,20 +652,47 @@ if(d){titleEl.value=d.title||"";dateEl.value=d.date||today();labelsEl.value=d.la
 titleEl.value="";dateEl.value=today();labelsEl.value="";bodyEl.innerHTML="";refresh()}
 function validate(){if(!titleEl.value.trim()){status("Give the post a title first.");titleEl.focus();return false}
 if(!bodyHtml()){status("Write the post first.");bodyEl.focus();return false}return true}
+function hasEmbeddedImages(){return /<img[^>]+src="data:/i.test(bodyHtml())}
 function publish(){if(!validate())return;saveDraft(true);var content=postFile();
 var url="https://github.com/"+blog().org+"/blog/"+(editingPath?"edit":"new")+"/main?filename="+encodeURIComponent(filename())+"&value="+encodeURIComponent(content);
-if(url.length>7500){status("This post is long for the GitHub hand-off link. Use <b>Publish directly</b> below, or Copy post file and paste it on GitHub.");return}
+if(url.length>7500){status("This post is long for the GitHub hand-off link"+(hasEmbeddedImages()?" (embedded image)":"")+". Use <b>Publish directly</b> below"+(hasEmbeddedImages()?" — it uploads the image as a file to this blog":"")+", or Copy post file and paste it on GitHub.");return}
 window.open(url,"_blank");
 status("GitHub opened with the post filled in. Click <b>Commit changes</b> there — the post then goes live at <a href='"+blog().url+"' target='_blank'>"+blog().url+"</a> in about a minute.")}
 function b64(s){var bytes=new TextEncoder().encode(s),bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin)}
+function ghHeaders(token){return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}
+async function uploadImages(token,html){
+var t=document.createElement("template");t.innerHTML=html;
+var imgs=Array.from(t.content.querySelectorAll('img[src^="data:"]'));
+for(var i=0;i<imgs.length;i++){var img=imgs[i];
+var name=img.getAttribute("data-upload-name")||("image-"+(i+1)+".jpg");
+var dataUrl=img.getAttribute("src"),comma=dataUrl.indexOf(",");
+if(comma<0)continue;
+status("Uploading image "+(i+1)+" of "+imgs.length+" ("+name+")…");
+var base="assets/images/"+(dateEl.value||today())+"-"+name,path=base,n=2;
+while(true){var chk=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref=main",{headers:ghHeaders(token)});
+if(chk.status===404)break;
+if(!chk.ok)throw new Error("image check failed: HTTP "+chk.status);
+path=base.replace(/(\.[a-z0-9]+)$/i,"-"+n+"$1");n++}
+var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
+{method:"PUT",headers:ghHeaders(token),body:JSON.stringify({message:"Upload founder blog image: "+name,content:dataUrl.slice(comma+1),branch:"main"})});
+var data=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error("image upload failed: "+(data.message||("HTTP "+r.status)));
+img.setAttribute("src","{{ site.baseurl }}/"+path);
+img.removeAttribute("data-upload-name");
+var live=bodyEl.querySelectorAll('img[src^="data:"]');
+live.forEach(function(li){if(li.getAttribute("data-upload-name")===name){li.setAttribute("src","/blog/"+path);li.removeAttribute("data-upload-name")}});
+}
+return cleanHtml(t.innerHTML)}
 async function directPublish(){if(!validate())return;var token=$("token").value.trim();
 if(!token){status("Paste a GitHub token first, or use normal Publish.");return}
 if($("remember").checked){try{localStorage.setItem("founder-blog-gh-token",token)}catch(e){}}
+try{var html=bodyHtml();
+if(hasEmbeddedImages())html=await uploadImages(token,html);
 status("Publishing…");
-var path=filename(),payload={message:(editingPath?"Update":"Publish")+" founder blog post: "+titleEl.value.trim(),content:b64(postFile()),branch:"main"};
+var path=filename(),payload={message:(editingPath?"Update":"Publish")+" founder blog post: "+titleEl.value.trim(),content:b64(postFileWith(html)),branch:"main"};
 if(editingSha)payload.sha=editingSha;
-try{var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
-{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify(payload)});
+var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
+{method:"PUT",headers:ghHeaders(token),body:JSON.stringify(payload)});
 var data=await r.json().catch(function(){return{}});
 if(!r.ok)throw new Error((data.message||("HTTP "+r.status))+(r.status===422?" — file may already exist; load it from Published posts to edit.":""));
 editingPath=path;editingSha=data.content&&data.content.sha;saveDraft(true);
@@ -184,10 +720,46 @@ bodyEl.innerHTML=m[2].trim()}else bodyEl.innerHTML=text;
 editingPath=item.path;editingSha=item.sha;sourceMode=false;srcEl.style.display="none";bodyEl.style.display="block";
 saveDraft(true);refresh();status("Loaded "+item.name+" — Publish updates this post.");window.scrollTo({top:0,behavior:"smooth"})}
 catch(e){status("Could not load post: "+e.message)}}
+function escAttr(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function insertImageHtml(dataUrl,name,alt){
+var html='<p><img src="'+dataUrl+'" alt="'+escAttr(alt)+'" data-upload-name="'+escAttr(name)+'"></p>';
+if(sourceMode){srcEl.value+=(srcEl.value?"\n":"")+html}
+else{bodyEl.focus();document.execCommand("insertHTML",false,html)}
+autosave();
+status("Image added ("+name+"). Publish directly uploads it as a file to this blog; normal Publish embeds it in the post.")}
+function insertImageFile(file){
+if(!file||!/^image\//.test(file.type)){status("That file is not an image.");return}
+var base=slug(file.name.replace(/\.[^.]+$/,""))||"image";
+var alt=file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
+if(file.type==="image/gif"||file.type==="image/svg+xml"||file.size<250000&&file.type==="image/png"){
+var ext=file.type==="image/gif"?"gif":file.type==="image/svg+xml"?"svg":"png";
+var rd=new FileReader();
+rd.onload=function(){insertImageHtml(rd.result,base+"."+ext,alt)};
+rd.onerror=function(){status("Could not read that image file.")};
+rd.readAsDataURL(file);return}
+var url=URL.createObjectURL(file),img=new Image();
+img.onload=function(){URL.revokeObjectURL(url);
+var max=1600,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+var c=document.createElement("canvas");
+c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+ctx.drawImage(img,0,0,c.width,c.height);
+insertImageHtml(c.toDataURL("image/jpeg",0.85),base+".jpg",alt)};
+img.onerror=function(){URL.revokeObjectURL(url);status("Could not read that image file.")};
+img.src=url}
 document.querySelectorAll("[data-cmd]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand(b.dataset.cmd,false,null);autosave()}});
 document.querySelectorAll("[data-block]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand("formatBlock",false,b.dataset.block);autosave()}});
 $("linkBtn").onclick=function(){var u=prompt("Link URL");if(u){bodyEl.focus();document.execCommand("createLink",false,u);autosave()}};
-$("imgBtn").onclick=function(){var u=prompt("Image URL (already uploaded)");if(u){bodyEl.focus();document.execCommand("insertImage",false,u);autosave()}};
+$("imgBtn").onclick=function(){$("imgFile").click()};
+$("imgFile").addEventListener("change",function(){Array.from($("imgFile").files).forEach(insertImageFile);$("imgFile").value=""});
+$("imgUrlBtn").onclick=function(){var u=prompt("Image URL (already uploaded)");if(u){bodyEl.focus();document.execCommand("insertImage",false,u);autosave()}};
+bodyEl.addEventListener("paste",function(e){var files=Array.from((e.clipboardData||{}).files||[]).filter(function(f){return /^image\//.test(f.type)});
+if(files.length){e.preventDefault();files.forEach(insertImageFile)}});
+bodyEl.addEventListener("dragover",function(e){e.preventDefault();bodyEl.classList.add("dragover")});
+bodyEl.addEventListener("dragleave",function(){bodyEl.classList.remove("dragover")});
+bodyEl.addEventListener("drop",function(e){e.preventDefault();bodyEl.classList.remove("dragover");
+Array.from((e.dataTransfer||{}).files||[]).forEach(insertImageFile)});
 $("toggleSource").onclick=function(){if(sourceMode){bodyEl.innerHTML=srcEl.value;srcEl.style.display="none";bodyEl.style.display="block";sourceMode=false}
 else{srcEl.value=bodyEl.innerHTML;bodyEl.style.display="none";srcEl.style.display="block";sourceMode=true}refresh()};
 [titleEl,dateEl,labelsEl].forEach(function(el){el.addEventListener("input",autosave)});
