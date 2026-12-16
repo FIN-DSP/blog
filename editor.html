@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Write — Founder Blog Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;background:#101c33;border-bottom:3px solid #2f6fd0;position:sticky;top:0;z-index:5}
+header h1{font-size:24px;margin:0;letter-spacing:.04em}
+select,input[type=text],input[type=date],input[type=password],textarea{background:#0b1220;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 12px;font-size:18px}
+select{font-weight:700}
+button{background:#1d2c47;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
+button:hover{border-color:#7fb0ef}
+button.primary{background:#2f6fd0;border-color:#7fb0ef;font-size:19px;padding:12px 22px}
+button.warn{background:#5a3410;border-color:#c98a3a}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#101c33;border:2px solid #2a4066;border-radius:12px;padding:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label:first-child{margin-top:0}
+#title{width:100%;font-size:26px;font-weight:700;padding:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1;min-width:180px}.row input{width:100%}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.toolbar button{min-width:48px;padding:8px 12px}
+#body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
+#body:focus{box-shadow:0 0 0 3px #2f6fd0}
+#body img{max-width:100%}
+#source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
+.meta{opacity:.85;font-size:15px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+#status{font-weight:700;margin-top:14px;min-height:28px}
+#status a{color:#8fc0ff}
+.preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:420px}
+.preview h2{font-size:32px;line-height:1.2;margin:0 0 8px}
+.preview .pmeta{color:#555;margin-bottom:18px}
+.preview img{max-width:100%}
+details{margin-top:18px;border-top:1px solid #2a4066;padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+#posts{list-style:none;padding:0;margin:10px 0}
+#posts li{padding:10px 0;border-bottom:1px solid #2a4066;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#posts a{color:#8fc0ff}
+.small{font-size:15px;opacity:.9}
+</style>
+</head>
+<body>
+<header>
+<h1>✎ Founder Blog — Write</h1>
+<select id="blog" aria-label="Blog">
+<option value="ctp-space-systems">CTP Space Systems</option>
+<option value="ctpidm">CTPIDM</option>
+<option value="fin-dsp">FIN-DSP</option>
+</select>
+<button id="newPost">＋ New post</button>
+<span class="meta" id="draftState"></span>
+<span style="flex:1"></span>
+<button id="saveDraft">Save draft</button>
+<button class="primary" id="publish">Publish ▸</button>
+</header>
+<main>
+<section class="card">
+<label for="title">Title</label>
+<input id="title" type="text" placeholder="Post title">
+<div class="row">
+<div><label for="date">Date</label><input id="date" type="date"></div>
+<div><label for="labels">Labels (comma separated)</label><input id="labels" type="text" placeholder="CTP, disclosure"></div>
+</div>
+<div class="toolbar" role="toolbar" aria-label="Formatting">
+<button data-cmd="bold"><b>B</b></button>
+<button data-cmd="italic"><i>I</i></button>
+<button data-block="H2">Heading</button>
+<button data-block="H3">Subhead</button>
+<button data-block="BLOCKQUOTE">Quote</button>
+<button data-cmd="insertUnorderedList">• List</button>
+<button data-cmd="insertOrderedList">1. List</button>
+<button id="linkBtn">🔗 Link</button>
+<button id="imgBtn">🖼 Image</button>
+<button data-cmd="removeFormat">Clear</button>
+<button id="toggleSource">&lt;/&gt; HTML</button>
+</div>
+<div id="body" contenteditable="true" aria-label="Post body"></div>
+<textarea id="source" aria-label="HTML source"></textarea>
+<div class="meta"><span id="words">0 words</span> · File: <span id="filename"></span></div>
+<div class="actions">
+<button class="primary" id="publish2">Publish ▸</button>
+<button id="copyMd">Copy post file</button>
+<button class="warn" id="clearDraft">Discard draft</button>
+</div>
+<div id="status" role="status"></div>
+<details>
+<summary>Direct publish (optional GitHub token)</summary>
+<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click. Paste a fine-grained GitHub token with Contents read/write on the three <b>blog</b> repos. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
+<div class="row"><div><input id="token" type="password" placeholder="github_pat_…" autocomplete="off"></div></div>
+<label class="small"><input type="checkbox" id="remember"> Remember token in this browser</label>
+<div class="actions"><button id="directPublish">Publish directly</button><button id="forgetToken">Forget token</button></div>
+</details>
+<details open>
+<summary>Published posts on this blog</summary>
+<ul id="posts"><li>Loading…</li></ul>
+</details>
+</section>
+<section class="card">
+<label>Preview</label>
+<div class="preview">
+<h2 id="pTitle">Post title</h2>
+<div class="pmeta" id="pMeta"></div>
+<div id="pBody"></div>
+</div>
+<p class="small">Preview is the post content. On the live blog it sits inside the site header, menus and outside modules, in your saved theme.</p>
+</section>
+</main>
+<script>
+"use strict";
+var BLOGS={
+"ctp-space-systems":{org:"CTP-Space-Systems",name:"CTP Space Systems",url:"https://ctp-space-systems.github.io/blog/"},
+"ctpidm":{org:"CTPIDM",name:"CTPIDM",url:"https://ctpidm.github.io/blog/"},
+"fin-dsp":{org:"FIN-DSP",name:"FIN-DSP",url:"https://fin-dsp.github.io/blog/"}};
+var DEFAULT_BLOG="fin-dsp";
+var $=function(id){return document.getElementById(id)};
+var blogSel=$("blog"),titleEl=$("title"),dateEl=$("date"),labelsEl=$("labels"),bodyEl=$("body"),srcEl=$("source");
+var editingPath=null,editingSha=null,sourceMode=false;
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"post"}
+function blog(){return BLOGS[blogSel.value]}
+function filename(){return editingPath||("_posts/"+(dateEl.value||today())+"-"+slug(titleEl.value)+".md")}
+function cleanHtml(html){var t=document.createElement("template");t.innerHTML=html;
+t.content.querySelectorAll("script,style,iframe,object,embed,form").forEach(function(n){n.remove()});
+t.content.querySelectorAll("*").forEach(function(n){Array.from(n.attributes).forEach(function(a){
+if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)})});
+return t.innerHTML.trim()}
+function bodyHtml(){return cleanHtml(sourceMode?srcEl.value:bodyEl.innerHTML)}
+function postFile(){var tags=labelsEl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+var fm="---\nlayout: post\ntitle: "+JSON.stringify(titleEl.value.trim()||"Untitled")+"\ndate: "+(dateEl.value||today())+"\n";
+if(tags.length)fm+="tags: ["+tags.map(function(t){return JSON.stringify(t)}).join(", ")+"]\n";
+return fm+"---\n\n"+bodyHtml()+"\n"}
+function status(html){$("status").innerHTML=html}
+function refresh(){var text=(sourceMode?srcEl.value:bodyEl.innerText)||"";
+$("words").textContent=(text.trim()?text.trim().split(/\s+/).length:0)+" words";
+$("filename").textContent=filename();
+$("pTitle").textContent=titleEl.value.trim()||"Post title";
+$("pMeta").textContent=(dateEl.value||today())+" · Resofactor · "+blog().name+" Founder Blog";
+$("pBody").innerHTML=bodyHtml()||"<p><i>Write the post…</i></p>"}
+function draftKey(){return "founder-blog-draft-"+blogSel.value}
+function saveDraft(silent){try{localStorage.setItem(draftKey(),JSON.stringify({title:titleEl.value,date:dateEl.value,labels:labelsEl.value,html:bodyHtml(),editingPath:editingPath,editingSha:editingSha,saved:new Date().toISOString()}));
+$("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}catch(e){status("Draft could not save: "+e.message)}}
+var saveTimer=null;
+function autosave(){refresh();clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveDraft(true)},800)}
+function loadDraft(){editingPath=null;editingSha=null;
+try{var d=JSON.parse(localStorage.getItem(draftKey())||"null");
+if(d){titleEl.value=d.title||"";dateEl.value=d.date||today();labelsEl.value=d.labels||"";bodyEl.innerHTML=d.html||"";editingPath=d.editingPath||null;editingSha=d.editingSha||null;$("draftState").textContent="Draft restored";refresh();return}}catch(e){}
+titleEl.value="";dateEl.value=today();labelsEl.value="";bodyEl.innerHTML="";refresh()}
+function validate(){if(!titleEl.value.trim()){status("Give the post a title first.");titleEl.focus();return false}
+if(!bodyHtml()){status("Write the post first.");bodyEl.focus();return false}return true}
+function publish(){if(!validate())return;saveDraft(true);var content=postFile();
+var url="https://github.com/"+blog().org+"/blog/"+(editingPath?"edit":"new")+"/main?filename="+encodeURIComponent(filename())+"&value="+encodeURIComponent(content);
+if(url.length>7500){status("This post is long for the GitHub hand-off link. Use <b>Publish directly</b> below, or Copy post file and paste it on GitHub.");return}
+window.open(url,"_blank");
+status("GitHub opened with the post filled in. Click <b>Commit changes</b> there — the post then goes live at <a href='"+blog().url+"' target='_blank'>"+blog().url+"</a> in about a minute.")}
+function b64(s){var bytes=new TextEncoder().encode(s),bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin)}
+async function directPublish(){if(!validate())return;var token=$("token").value.trim();
+if(!token){status("Paste a GitHub token first, or use normal Publish.");return}
+if($("remember").checked){try{localStorage.setItem("founder-blog-gh-token",token)}catch(e){}}
+status("Publishing…");
+var path=filename(),payload={message:(editingPath?"Update":"Publish")+" founder blog post: "+titleEl.value.trim(),content:b64(postFile()),branch:"main"};
+if(editingSha)payload.sha=editingSha;
+try{var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
+{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify(payload)});
+var data=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error((data.message||("HTTP "+r.status))+(r.status===422?" — file may already exist; load it from Published posts to edit.":""));
+editingPath=path;editingSha=data.content&&data.content.sha;saveDraft(true);
+status("Published. Live in about a minute at <a href='"+blog().url+"' target='_blank'>"+blog().url+"</a>");
+loadPosts()}catch(e){status("Direct publish failed: "+e.message)}}
+async function loadPosts(){var ul=$("posts");ul.innerHTML="<li>Loading…</li>";
+try{var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/_posts?ref=main",{headers:{"Accept":"application/vnd.github+json"}});
+if(r.status===404){ul.innerHTML="<li>No posts yet.</li>";return}
+var items=await r.json();if(!Array.isArray(items))throw new Error("unexpected response");
+items=items.filter(function(i){return i.name.endsWith(".md")}).sort(function(a,b){return b.name.localeCompare(a.name)});
+if(!items.length){ul.innerHTML="<li>No posts yet.</li>";return}
+ul.innerHTML="";items.forEach(function(i){var li=document.createElement("li");
+var name=document.createElement("span");name.textContent=i.name.replace(/\.md$/,"");li.appendChild(name);
+var edit=document.createElement("button");edit.textContent="Load to edit";
+edit.onclick=function(){loadPost(i)};li.appendChild(edit);
+var gh=document.createElement("a");gh.href=i.html_url;gh.target="_blank";gh.textContent="GitHub";li.appendChild(gh);
+ul.appendChild(li)})}catch(e){ul.innerHTML="<li>Could not list posts: "+e.message+"</li>"}}
+async function loadPost(item){status("Loading "+item.name+"…");
+try{var r=await fetch(item.download_url);var text=await r.text();
+var m=text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+titleEl.value="";labelsEl.value="";dateEl.value=item.name.slice(0,10);
+if(m){var t=m[1].match(/^title:\s*(.+)$/m);if(t){try{titleEl.value=JSON.parse(t[1])}catch(e){titleEl.value=t[1].replace(/^"|"$/g,"")}}
+var tg=m[1].match(/^tags:\s*\[(.*)\]$/m);if(tg)labelsEl.value=tg[1].replace(/"/g,"");
+bodyEl.innerHTML=m[2].trim()}else bodyEl.innerHTML=text;
+editingPath=item.path;editingSha=item.sha;sourceMode=false;srcEl.style.display="none";bodyEl.style.display="block";
+saveDraft(true);refresh();status("Loaded "+item.name+" — Publish updates this post.");window.scrollTo({top:0,behavior:"smooth"})}
+catch(e){status("Could not load post: "+e.message)}}
+document.querySelectorAll("[data-cmd]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand(b.dataset.cmd,false,null);autosave()}});
+document.querySelectorAll("[data-block]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand("formatBlock",false,b.dataset.block);autosave()}});
+$("linkBtn").onclick=function(){var u=prompt("Link URL");if(u){bodyEl.focus();document.execCommand("createLink",false,u);autosave()}};
+$("imgBtn").onclick=function(){var u=prompt("Image URL (already uploaded)");if(u){bodyEl.focus();document.execCommand("insertImage",false,u);autosave()}};
+$("toggleSource").onclick=function(){if(sourceMode){bodyEl.innerHTML=srcEl.value;srcEl.style.display="none";bodyEl.style.display="block";sourceMode=false}
+else{srcEl.value=bodyEl.innerHTML;bodyEl.style.display="none";srcEl.style.display="block";sourceMode=true}refresh()};
+[titleEl,dateEl,labelsEl].forEach(function(el){el.addEventListener("input",autosave)});
+bodyEl.addEventListener("input",autosave);srcEl.addEventListener("input",autosave);
+blogSel.addEventListener("change",function(){loadDraft();loadPosts();status("Writing for "+blog().name+".")});
+$("newPost").onclick=function(){editingPath=null;editingSha=null;titleEl.value="";labelsEl.value="";dateEl.value=today();bodyEl.innerHTML="";srcEl.value="";saveDraft(true);refresh();titleEl.focus();status("New post.")};
+$("saveDraft").onclick=function(){saveDraft(false)};
+$("clearDraft").onclick=function(){if(confirm("Discard this draft?")){try{localStorage.removeItem(draftKey())}catch(e){}$("newPost").click();status("Draft discarded.")}};
+$("publish").onclick=publish;$("publish2").onclick=publish;$("directPublish").onclick=directPublish;
+$("copyMd").onclick=async function(){try{await navigator.clipboard.writeText(postFile());status("Post file copied — paste it into "+filename()+" on GitHub.")}catch(e){status("Copy failed: "+e.message)}};
+$("forgetToken").onclick=function(){$("token").value="";try{localStorage.removeItem("founder-blog-gh-token")}catch(e){}status("Token forgotten.")};
+try{var savedToken=localStorage.getItem("founder-blog-gh-token");if(savedToken){$("token").value=savedToken;$("remember").checked=true}}catch(e){}
+if(BLOGS[DEFAULT_BLOG])blogSel.value=DEFAULT_BLOG;
+var q=new URLSearchParams(location.search).get("blog");if(q&&BLOGS[q])blogSel.value=q;
+loadDraft();loadPosts();
+</script>
+</body>
+</html>
