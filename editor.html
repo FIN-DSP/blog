@@ -96,6 +96,18 @@ body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:17px/1.55 
   --input-bg:#0e1729;--input-focus:#13213c}
 body.editor-standalone #founderEditor{max-width:980px;margin:0 auto;padding:18px}
 body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 16px}
+/* Founder gate: editor hidden + inert until Resofactor verified. */
+#founderEditor .editor-main{display:none}
+body.founder-unlocked #founderEditor .editor-main{display:block}
+body.founder-unlocked #founderGate{display:none}
+#founderGate{border:1px solid var(--border-soft);background:var(--surface);padding:22px}
+#founderGate h2{margin:0 0 10px;color:var(--heading);font-size:26px}
+#founderGate p{color:var(--text-2);margin:0 0 14px}
+#founderGate .gate-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#founderGate input{flex:1;min-width:220px}
+#founderGate #gateStatus{font-weight:700;margin-top:14px;min-height:26px;color:var(--text)}
+.founder-only{display:none !important}
+body.founder-unlocked .founder-only{display:revert !important}
 </style>
 <script src="/blog/assets/js/theme.js"></script>
 </head>
@@ -254,7 +266,7 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
             <li><a href="/syndication.html">Syndication</a></li>
             <li><a href="/signal-flow/">Signal Flow</a></li>
             <li><a href="/blog/">Founder Blog</a></li>
-            <li><a href="/blog/editor.html">✎ Write Blog</a></li>
+            <li class="founder-only" style="display:none"><a href="/blog/editor.html">✎ Write Blog</a></li>
             <li><a href="/#categories">Categories</a></li>
             <li><a href="/#submit">Submit a Project</a></li>
             <li><a href="/#featured">Featured FIN-DSP Project</a></li>
@@ -300,7 +312,7 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
       <a href="/docs/">Site Manual</a>
       <a href="/about.html">About</a>
             <a href="/blog/">Founder Blog</a>
-      <a href="/blog/editor.html">✎ Write</a>
+      <a class="founder-only" href="/blog/editor.html">✎ Write</a>
       </div>
       <div class="nav-controls">
         <button type="button" class="width-btn" id="widthToggle" aria-pressed="false" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
@@ -385,6 +397,29 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
       </div>
     </nav>
 
+    <script>
+    /* Write Blog is Resofactor-only: hidden for everyone else.
+       Revealed only after the signed-in GitHub login verifies as his. */
+    (function(){
+      var ALLOW={resofactor:1,ctpix:1};
+      function reveal(){document.querySelectorAll('.founder-only').forEach(function(n){n.style.display='';n.classList.remove('founder-only')})}
+      function check(){
+        try{if(ALLOW[String(sessionStorage.getItem('founder-editor-unlocked')||'').toLowerCase()]){reveal();return}}catch(e){}
+        var A=window.FIN_DSP_AUTH;
+        if(!A||!A.signedIn())return;
+        fetch('https://api.github.com/user',{headers:{'Authorization':'Bearer '+A.getToken(),'Accept':'application/vnd.github+json'}})
+          .then(function(r){return r.ok?r.json():null})
+          .then(function(me){if(me&&me.login&&ALLOW[String(me.login).toLowerCase()])reveal()})
+          .catch(function(){});
+      }
+      var tries=0;
+      (function wait(){
+        if(window.FIN_DSP_AUTH){check();FIN_DSP_AUTH.onAuthChange(check);return}
+        if(++tries<40)setTimeout(wait,250);
+      })();
+    })();
+    </script>
+
 <div class="layout">
 <aside class="col col-left">
         <section class="module" aria-label="FIN-DSP Organization">
@@ -401,7 +436,7 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
             <li><a href="/syndication.html">Syndication</a></li>
             <li><a href="/signal-flow/">Signal Flow</a></li>
             <li><a href="/blog/">Founder Blog</a></li>
-            <li><a href="/blog/editor.html">✎ Write Blog</a></li>
+            <li class="founder-only" style="display:none"><a href="/blog/editor.html">✎ Write Blog</a></li>
             <li><a href="#categories">Categories</a></li>
             <li><a href="#submit">Submit a Project</a></li>
             <li><a href="#featured">Featured FIN-DSP Project</a></li>
@@ -527,6 +562,18 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
 <div class="module-body">
 <div id="founderEditor">
 
+<div id="founderGate" role="region" aria-label="Founder sign-in">
+<h2>🔒 Founder only</h2>
+<p>This editor is Resofactor&rsquo;s. It is not open to visitors or members.</p>
+<div class="gate-row" style="margin-bottom:14px"><button class="btn primary" id="gateSignIn" type="button">Sign in with GitHub</button></div>
+<div class="gate-row">
+<input id="gateToken" type="password" placeholder="GitHub token" autocomplete="off" aria-label="GitHub token">
+<button class="btn primary" id="gateUnlock" type="button">Unlock editor</button>
+</div>
+<p class="small">Or unlock with a GitHub token instead. The token is checked only with api.github.com, kept only in this tab, and never sent anywhere else.</p>
+<div id="gateStatus" role="status">Checking sign-in…</div>
+</div>
+<div class="editor-main" inert aria-hidden="true">
 <div class="editor-bar">
 <button class="btn" id="newPost">＋ New post</button>
 <span class="meta" id="draftState"></span>
@@ -598,7 +645,7 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
 </div>
 </section>
 </div>
-
+</div>
 </div>
 </div>
 </section>
@@ -772,9 +819,89 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
     </footer>
 
 </div>
+<script src="/js/community-config.js" defer></script>
+<script src="/js/findsp-auth.js" defer></script>
 <script src="/js/sites-rotator.js" defer></script>
 <script src="/js/featured.js" defer></script>
 <script src="/js/findsp-radio.js" defer></script>
+<script>
+/* Founder gate + Write-link reveal. Unlock only for Resofactor's
+   GitHub logins, verified live against api.github.com/user. */
+(function(){
+"use strict";
+var ALLOW={resofactor:1,ctpix:1};
+var SLUG="fin-dsp";
+function reveal(){document.body.classList.add("founder-unlocked");
+document.querySelectorAll(".founder-only").forEach(function(n){n.style.display=""});
+var main=document.querySelector("#founderEditor .editor-main");
+if(main){main.removeAttribute("inert");main.removeAttribute("aria-hidden")}}
+function lock(){document.body.classList.remove("founder-unlocked");
+var main=document.querySelector("#founderEditor .editor-main");
+if(main){main.setAttribute("inert","");main.setAttribute("aria-hidden","true")}}
+function status(m){var n=document.getElementById("gateStatus");if(n)n.textContent=m}
+function verify(token){
+if(!token)return Promise.resolve(null);
+return fetch("https://api.github.com/user",{headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"}})
+.then(function(r){return r.ok?r.json():null})
+.then(function(me){return (me&&me.login&&ALLOW[String(me.login).toLowerCase()])?me.login:null})
+.catch(function(){return null})}
+function unlock(login,token){
+try{sessionStorage.setItem("founder-editor-unlocked",login);
+if(token)sessionStorage.setItem("founder-editor-token",token)}catch(e){}
+var t=document.getElementById("token");
+if(t&&token&&!t.value)t.value=token;
+reveal();status("Unlocked for "+login+".")}
+function tryTokens(list){
+var chain=Promise.resolve(null);
+list.forEach(function(token){chain=chain.then(function(done){
+return done||verify(token).then(function(login){return login?{login:login,token:token}:null})})});
+return chain}
+function storedTokens(){
+var out=[];
+try{out.push(sessionStorage.getItem("founder-editor-token"))}catch(e){}
+try{out.push(localStorage.getItem("founder-blog-gh-token"))}catch(e){}
+return out.filter(Boolean)}
+function check(){
+var tokens=storedTokens();
+if(window.FIN_DSP_AUTH&&FIN_DSP_AUTH.signedIn())tokens.unshift(FIN_DSP_AUTH.getToken());
+if(!tokens.length){status(SLUG==="fin-dsp"?"Sign in with GitHub as Resofactor to unlock.":"Paste your GitHub token to unlock.");return}
+status("Checking sign-in…");
+tryTokens(tokens).then(function(hit){
+if(hit)unlock(hit.login,hit.token);
+else{try{sessionStorage.removeItem("founder-editor-unlocked")}catch(e){}
+status("Locked. This editor opens only for Resofactor.")}})}
+function wire(){
+lock();
+var btn=document.getElementById("gateUnlock");
+if(btn)btn.addEventListener("click",function(){
+var token=(document.getElementById("gateToken")||{}).value||"";
+token=token.trim();
+if(!token){status("Paste your GitHub token first.");return}
+status("Checking…");
+verify(token).then(function(login){
+if(login)unlock(login,token);
+else status("That token is not Resofactor's. Editor stays locked.")})});
+var sign=document.getElementById("gateSignIn");
+if(sign)sign.addEventListener("click",function(){
+if(window.FIN_DSP_AUTH)FIN_DSP_AUTH.startLogin("/blog/editor.html")});
+var bar=document.querySelector("#founderEditor .editor-bar");
+if(bar&&!document.getElementById("gateLock")){
+var lockBtn=document.createElement("button");
+lockBtn.className="btn";lockBtn.id="gateLock";lockBtn.type="button";
+lockBtn.textContent="🔒 Lock";
+lockBtn.addEventListener("click",function(){
+try{sessionStorage.removeItem("founder-editor-token");
+sessionStorage.removeItem("founder-editor-unlocked")}catch(e){}
+window.location.reload()});
+bar.appendChild(lockBtn)}
+check();
+if(SLUG==="fin-dsp"){var tries=0;(function wait(){
+if(window.FIN_DSP_AUTH){FIN_DSP_AUTH.onAuthChange(check);check();return}
+if(++tries<40)setTimeout(wait,250)})()}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);
+else wire();
+})();
+</script>
 <script>
 "use strict";
 var BLOG={slug:"fin-dsp",org:"FIN-DSP",name:"FIN-DSP",url:"https://fin-dsp.github.io/blog/"};

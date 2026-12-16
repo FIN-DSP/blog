@@ -6,3 +6,6 @@
 .blog-body p{margin:0 0 14px;overflow-wrap:anywhere}
 .blog-body a{overflow-wrap:anywhere}
 .blog-body img{max-width:100%;height:auto}
+/* Write link: founder only, hidden until the gate verifies Resofactor. */
+.founder-only{display:none !important}
+body.founder-unlocked .founder-only{display:revert !important}
